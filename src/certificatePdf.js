@@ -266,13 +266,18 @@ function drawCountryPage(page, font, logo, report, t, section, photos, pageNumbe
 
 async function loadUniversityPhotos(doc, universityPhotos) {
   const pairs = await Promise.all(studyUniversities.map(async (university) => {
-    let bytes = universityPhotos?.[university.id];
-    if (!bytes) {
-      const response = await fetch(`/certificate/universities/${university.id}.jpg`);
-      if (!response.ok) throw new Error(`University image unavailable: ${university.id}`);
-      bytes = await response.arrayBuffer();
+    try {
+      let bytes = universityPhotos?.[university.id];
+      if (!bytes) {
+        const response = await fetch(`/certificate/universities/${university.id}.jpg`);
+        if (!response.ok) return [university.id, null];
+        bytes = await response.arrayBuffer();
+      }
+      return [university.id, await doc.embedJpg(bytes)];
+    } catch (error) {
+      console.warn(`University image unavailable: ${university.id}`, error);
+      return [university.id, null];
     }
-    return [university.id, await doc.embedJpg(bytes)];
   }));
   return new Map(pairs);
 }
