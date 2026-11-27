@@ -136,11 +136,15 @@ export default function CareerQuiz({ lang, copy, submission, onComplete }) {
 
   const downloadCertificate = async () => {
     setDownloadState('generating');
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const previewWindow = isIOS ? window.open('', '_blank') : null;
     try {
       const { downloadCertificatePdf } = await import('./certificatePdf');
-      await downloadCertificatePdf({ submission, scores, answers, lang });
+      await downloadCertificatePdf({ submission, scores, answers, lang }, previewWindow || (isIOS ? window : null));
       setDownloadState('idle');
     } catch (error) {
+      previewWindow?.close();
       console.error('Certificate download failed', error);
       setDownloadState('error');
     }

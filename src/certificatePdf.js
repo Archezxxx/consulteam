@@ -352,10 +352,15 @@ export async function createCertificatePdf({ submission, scores, answers, lang =
   return doc.save();
 }
 
-export async function downloadCertificatePdf(data) {
+export async function downloadCertificatePdf(data, previewWindow = null) {
   const bytes = await createCertificatePdf(data);
   const blob = new Blob([bytes], { type: 'application/pdf' });
   const url = URL.createObjectURL(blob);
+  if (previewWindow && !previewWindow.closed) {
+    previewWindow.location.replace(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 300_000);
+    return;
+  }
   const anchor = document.createElement('a');
   anchor.href = url;
   const timestamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
