@@ -79,6 +79,22 @@ button:focus-visible, a:focus-visible { outline: 4px solid var(--paper); outline
   background: var(--blue);
   color: var(--paper);
 }
+.developer-watermark {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(255, 255, 255, .7);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+.developer-watermark:hover, .developer-watermark:focus-visible { color: var(--paper); }
+.developer-watermark svg { width: 15px; height: 15px; overflow: visible; }
+.developer-watermark path { fill: none; stroke: var(--lime); stroke-width: 2.5; stroke-linecap: round; }
+.developer-watermark--compact { display: none; }
 .brand {
   display: inline-flex;
   align-items: center;
@@ -780,6 +796,8 @@ button:focus-visible, a:focus-visible { outline: 4px solid var(--paper); outline
 @media (max-width: 1100px) {
   .desktop-nav, .header-cta { display: none; }
   .site-header { grid-template-columns: 1fr auto; }
+  .developer-watermark--compact { display: inline-flex; font-size: 11px; }
+  .developer-watermark--compact svg { width: 12px; height: 12px; }
   .menu-button {
     display: grid;
     width: 42px;

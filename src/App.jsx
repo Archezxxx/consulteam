@@ -36,6 +36,17 @@ function Brand({ inverse = false }) {
   );
 }
 
+function DeveloperMark({ compact = false }) {
+  return (
+    <a className={`developer-watermark${compact ? ' developer-watermark--compact' : ''}`} href="https://ariet.site/" target="_blank" rel="noopener noreferrer" aria-label="Developed by Ariet — открыть портфолио">
+      <span>{compact ? 'Ariet' : 'developed by Ariet'}</span>
+      <svg viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <path d="M15 3v24M3 15h24M6.5 6.5l17 17M6.5 23.5l17-17" />
+      </svg>
+    </a>
+  );
+}
+
 function Reveal({ children, className = '', ...props }) {
   return <div className={className} {...props}>{children}</div>;
 }
@@ -73,6 +84,7 @@ function Header({ lang, setLang, copy }) {
       <div className="header-actions">
         <LanguageSwitcher lang={lang} onChange={setLang} />
         <a className="header-cta" href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer">{copy.nav.contact}</a>
+        <DeveloperMark compact />
         <button type="button" className={`menu-button${open ? ' is-open' : ''}`} onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label="Menu">
           <span /><span />
         </button>
@@ -398,7 +410,7 @@ function Footer({ copy, onPrivacy }) {
     <footer className="site-footer chapter chapter--blue">
       <div className="footer-top"><Brand inverse /><p><a href="https://2gis.kg/bishkek/geo/70030076176589250" target="_blank" rel="noreferrer">{copy.footer.address}</a><br />{copy.footer.hours}</p><a className="footer-back" href="#top" aria-label="Back to top">↑</a></div>
       <div className="footer-contact"><p>{copy.footer.text}</p><a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer">+996 709 694 959</a></div>
-      <div className="footer-meta"><button type="button" onClick={onPrivacy}>{copy.footer.privacy}</button><a href="https://www.instagram.com/consulteam.kg/" target="_blank" rel="noreferrer">Instagram</a><span>{copy.footer.rights}</span></div>
+      <div className="footer-meta"><button type="button" onClick={onPrivacy}>{copy.footer.privacy}</button><a href="https://www.instagram.com/consulteam.kg/" target="_blank" rel="noreferrer">Instagram</a><DeveloperMark /><span>{copy.footer.rights}</span></div>
     </footer>
   );
 }
